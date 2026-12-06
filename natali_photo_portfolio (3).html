@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ed">
+<meta name="description" content="Натали, фотограф в Тараклии, Молдова. Индивидуальные, семейные съёмки, Love story и мероприятия.">
+<title>Натали | Фотограф в Тараклии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap&subset=cyrillic,latin" rel="stylesheet">
+<style>
+/* ───────── Tokens ───────── */
+:root{
+  --bg:#f7f3ed; --paper:#fffdf9; --sand:#f0ece4; --sand-2:#e9e4da;
+  --ink:#403b34; --muted:#6f675c; --accent:#a8795b; --accent-dark:#80583f;
+  --btn:#8a5b40; --btn-hover:#6f4730; --line:#e6ddd1; --field:#d9cdbf;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --gutter:20px; --bar:62px; --section:64px; --radius:4px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+@media (min-width:700px){ :root{ --gutter:32px; --section:84px } }
+@media (min-width:1000px){ :root{ --gutter:48px; --bar:76px; --section:104px } }
+
+/* ───────── Base ───────── */
+*,*::before,*::after{ box-sizing:border-box }
+html{ scroll-behavior:smooth; scroll-padding-top:calc(var(--bar) + 12px); -webkit-text-size-adjust:100%; text-size-adjust:100% }
+html.lock{ overflow:hidden }
+body{ margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.65 var(--sans); overflow-x:clip; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent }
+h1,h2,h3,p,dl,dd{ margin:0 }
+h1,h2,h3{ font-family:var(--serif); font-weight:400; text-wrap:balance; overflow-wrap:break-word }
+p{ text-wrap:pretty; overflow-wrap:break-word }
+a{ color:inherit; text-decoration:none }
+button,input,select,textarea{ font:inherit; color:inherit }
+button{ cursor:pointer }
+:focus-visible{ outline:2px solid var(--accent-dark); outline-offset:3px }
+.wrap{ width:min(1160px, 100% - var(--gutter) * 2); margin-inline:auto }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+section{ padding:var(--section) 0 }
+.eyebrow{ font-size:14px; font-weight:500; color:var(--accent-dark); letter-spacing:.01em }
+
+/* ───────── Buttons ───────── */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:0 24px; border:1px solid var(--btn); background:var(--btn); color:#fff; border-radius:var(--radius); font-size:15px; font-weight:500; letter-spacing:.01em; text-align:center; line-height:1.25; transition:background .2s, border-color .2s, transform .2s }
+.btn:hover{ background:var(--btn-hover); border-color:var(--btn-hover) }
+.btn:active{ transform:translateY(1px) }
+.btn--ghost{ background:transparent; color:var(--ink); border-color:#cbb9a8 }
+.btn--ghost:hover{ background:#eee5da; border-color:#cbb9a8 }
+.btn--sm{ min-height:42px; padding:0 18px; font-size:14px }
+
+/* ───────── Top bar + menu ───────── */
+.topbar{ position:sticky; top:0; z-index:30; height:var(--bar); background:rgba(247,243,237,.92); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid rgba(128,88,63,.12) }
+.topbar .wrap{ height:100%; display:flex; align-items:center; justify-content:space-between }
+.brand{ font:400 24px/1 var(--serif); letter-spacing:.01em }
+.brand small{ display:block; margin-top:6px; font:400 12px/1 var(--sans); color:var(--muted); letter-spacing:.03em }
+.menu-toggle{ width:46px; height:46px; margin-right:-11px; display:grid; place-items:center; background:none; border:0; border-radius:50% }
+.burger,.burger::before,.burger::after{ display:block; width:22px; height:2px; background:var(--ink); border-radius:2px; transition:transform .25s, background .25s }
+.burger{ position:relative }
+.burger::before,.burger::after{ content:""; position:absolute; left:0 }
+.burger::before{ top:-7px } .burger::after{ top:7px }
+.menu-toggle[aria-expanded="true"] .burger{ background:transparent }
+.menu-toggle[aria-expanded="true"] .burger::before{ transform:translateY(7px) rotate(45deg) }
+.menu-toggle[aria-expanded="true"] .burger::after{ transform:translateY(-7px) rotate(-45deg) }
+
+.nav{ position:absolute; top:100%; left:0; right:0; display:flex; flex-direction:column; padding:6px var(--gutter) 24px; background:var(--bg); border-bottom:1px solid var(--line); box-shadow:0 24px 40px rgba(64,45,28,.14); max-height:calc(100dvh - var(--bar)); overflow-y:auto; visibility:hidden; opacity:0; transform:translateY(-8px); transition:opacity .2s, transform .2s, visibility 0s .2s }
+.nav.open{ visibility:visible; opacity:1; transform:none; transition-delay:0s }
+.nav a:not(.btn){ padding:16px 0; border-bottom:1px solid var(--line); font:400 22px/1.2 var(--serif) }
+.nav .btn{ margin-top:20px }
+.scrim{ position:fixed; inset:0; z-index:25; background:rgba(48,38,28,.38); opacity:0; visibility:hidden; transition:opacity .2s, visibility 0s .2s }
+body.menu-open .scrim{ opacity:1; visibility:visible; transition-delay:0s }
+
+@media (min-width:900px){
+  .menu-toggle,.scrim{ display:none }
+  .nav{ position:static; flex-direction:row; align-items:center; gap:32px; padding:0; background:none; border:0; box-shadow:none; max-height:none; overflow:visible; visibility:visible; opacity:1; transform:none }
+  .nav a:not(.btn){ padding:6px 0; border:0; font:500 14px/1.2 var(--sans); color:#5d554b; transition:color .2s }
+  .nav a:not(.btn):hover{ color:var(--accent-dark) }
+  .nav .btn{ margin:0; min-height:42px; padding:0 20px; font-size:14px }
+}
+
+/* ───────── Hero ───────── */
+.hero{ display:grid; gap:40px; padding:36px 0 var(--section) }
+.hero-copy{ display:flex; flex-direction:column; align-items:flex-start }
+.hero h1{ margin:14px 0 18px; font-size:clamp(34px, 9.4vw, 64px); line-height:1.12; letter-spacing:-.02em }
+.hero h1 em{ font-style:italic; color:var(--accent-dark) }
+.nb{ white-space:nowrap }
+.lead{ max-width:30em; font-size:17px; line-height:1.7; color:#5f574d }
+.hero-actions{ display:grid; gap:10px; width:100%; margin:28px 0 22px }
+.location{ display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted) }
+.location svg{ flex:none; width:16px; height:16px; stroke:var(--accent-dark) }
+.hero-visual{ position:relative; width:100%; max-width:430px; aspect-ratio:1 / 1.12; margin-inline:auto }
+.hero-visual .hero-photo{ position:absolute; inset:0 0 24px; border-radius:50% 50% 4px 4px / 34% 34% 4px 4px; display:grid; place-items:center }
+.ph-figure{ position:absolute; left:50%; bottom:-6%; width:62%; height:68%; transform:translateX(-50%); border-radius:50% 50% 8px 8px / 40% 40% 8px 8px; background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(151,119,91,.16)); box-shadow:0 0 70px rgba(255,255,255,.35); z-index:1 }
+.photo-note{ position:relative; z-index:2; max-width:78%; text-align:center; color:#6f5c4b; font:italic 18px/1.35 var(--serif) }
+.photo-note span{ display:block; margin-top:8px; font:400 13px/1.4 var(--sans); color:#7d6a58 }
+.hero-sticker{ position:absolute; right:-4px; bottom:0; max-width:80%; padding:14px 18px; background:var(--paper); box-shadow:0 12px 36px rgba(105,83,58,.16); font:italic 18px/1.25 var(--serif); transform:rotate(-3deg); z-index:3 }
+.hero-sticker small{ display:block; margin-top:3px; font:400 13px/1.3 var(--sans); font-style:normal; color:var(--muted) }
+@keyframes rise{ from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:none } }
+.hero-copy{ animation:rise .7s cubic-bezier(.2,.7,.2,1) both }
+.hero-visual{ animation:rise .8s .12s cubic-bezier(.2,.7,.2,1) both }
+@media (min-width:900px){
+  .hero{ grid-template-columns:1.02fr .98fr; gap:7%; align-items:center; min-height:640px; padding-top:56px }
+  .hero h1{ font-size:clamp(48px, 5.2vw, 66px); margin:20px 0 22px }
+  .lead{ font-size:18px }
+  .hero-actions{ display:flex; width:auto }
+  .hero-visual{ max-width:none; aspect-ratio:auto; height:min(560px, 62vw); margin:0 }
+}
+
+/* ───────── Photo placeholders (shared) ───────── */
+.ph{ --c1:#d8c9b7; --c2:#eee4d7; --c3:#b8aa96; position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(155deg,var(--c1),var(--c2) 52%,var(--c3)) }
+.ph::before{ content:""; position:absolute; inset:0; z-index:0; background:radial-gradient(60% 46% at 26% 16%,rgba(255,255,255,.72),transparent 70%), radial-gradient(55% 45% at 88% 92%,rgba(110,83,59,.2),transparent 72%) }
+.ph::after{ content:""; position:absolute; inset:0; z-index:0; background-image:var(--grain); opacity:.16; mix-blend-mode:multiply; pointer-events:none }
+.ph[data-tone="2"]{ --c1:#c8cbbd; --c2:#e9e5d8; --c3:#b6a895 }
+.ph[data-tone="3"]{ --c1:#e5d6c7; --c2:#c9b5a3; --c3:#e9e1d7 }
+.ph[data-tone="4"]{ --c1:#c8b8a7; --c2:#e7ddd0; --c3:#b9b9a9 }
+
+/* ───────── Section heads ───────── */
+.section-head{ display:grid; gap:14px; margin-bottom:34px }
+.section-head h2{ margin-top:8px; font-size:clamp(30px, 7.6vw, 48px); line-height:1.15; letter-spacing:-.015em }
+.section-head p{ max-width:34em; color:var(--muted) }
+@media (min-width:900px){
+  .section-head{ grid-template-columns:1fr minmax(0,380px); align-items:end; gap:48px; margin-bottom:48px }
+  .section-head p{ font-size:15px }
+}
+
+/* ───────── Directions ───────── */
+.directions{ background:var(--paper) }
+.direction-grid{ display:grid; gap:0 36px }
+.direction{ padding:22px 0; border-top:1px solid var(--line) }
+.direction:last-child{ border-bottom:1px solid var(--line) }
+.direction h3{ margin-bottom:8px; font-size:25px; line-height:1.2 }
+.direction p{ color:var(--muted) }
+.approach{ display:grid; gap:10px; margin-top:28px; padding:26px 24px; background:#eee9df }
+.approach strong{ font:400 23px/1.25 var(--serif) }
+.approach p{ color:#5f574d }
+@media (min-width:640px){ .direction-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) } .direction:nth-last-child(2){ border-bottom:1px solid var(--line) } }
+@media (min-width:1000px){
+  .direction-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 28px }
+  .direction{ padding:26px 0 0; border-bottom:0 !important; border-top:1px solid #d7c9ba }
+  .direction h3{ font-size:24px; margin-bottom:12px }
+  .approach{ grid-template-columns:1.1fr 2fr; gap:36px; align-items:center; margin-top:56px; padding:30px 36px }
+}
+
+/* ───────── Seasons ───────── */
+.seasons{ background:var(--sand) }
+.season-grid{ display:grid; gap:10px }
+.season{ display:grid; grid-template-columns:48px minmax(0,1fr); gap:2px 16px; align-items:start; padding:22px 20px; background:var(--paper) }
+.season .symbol{ grid-row:1 / span 2; width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:var(--sand); color:var(--accent-dark) }
+.season svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round }
+.season h3{ font-size:22px; line-height:1.25; padding-top:2px }
+.season p{ color:var(--muted); font-size:15px }
+@media (min-width:640px){ .season-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px } }
+@media (min-width:1000px){
+  .season-grid{ grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .season{ grid-template-columns:minmax(0,1fr); gap:0; padding:28px 24px; min-height:210px }
+  .season .symbol{ grid-row:auto; margin-bottom:22px }
+  .season h3{ margin-bottom:8px }
+}
+
+/* ───────── Portfolio ───────── */
+.portfolio{ background:var(--paper) }
+.filters{ display:flex; gap:8px; margin:0 calc(var(--gutter) * -1) 22px; padding:2px var(--gutter); overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity }
+.filters::-webkit-scrollbar{ display:none }
+.filter{ flex:none; min-height:42px; padding:0 18px; border:1px solid var(--field); border-radius:999px; background:transparent; color:var(--muted); font-size:14px; white-space:nowrap; scroll-snap-align:start; transition:background .2s, color .2s, border-color .2s }
+.filter:hover{ border-color:var(--ink); color:var(--ink) }
+.filter[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff }
+.gallery{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.gallery-card{ position:relative; display:block; width:100%; padding:0; border:0; background:none; text-align:left; aspect-ratio:4 / 5; overflow:hidden; border-radius:var(--radius); isolation:isolate; color:#fff }
+.gallery-card[hidden]{ display:none }
+.gallery-card .ph{ position:absolute; inset:0; transition:transform .6s ease }
+.ph-label{ position:absolute; inset:0; z-index:1; display:grid; place-content:center; justify-items:center; padding:0 10px 36px; text-align:center }
+.ph-label b{ display:block; max-width:100%; padding:8px 12px; border:1px solid rgba(255,255,255,.65); background:rgba(255,249,240,.55); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); color:#6b5848; font:italic 400 15px/1.25 var(--serif) }
+.ph-label small{ margin-top:6px; font-size:12px; color:#6b5848 }
+.gallery-card .ph-label{ padding-bottom:56px }
+.gallery-card .ph-label small{ display:none }
+.gallery-caption{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:36px 12px 12px; background:linear-gradient(transparent,rgba(46,38,30,.7)) }
+.gallery-caption span{ display:block; font-size:12px; opacity:.9 }
+.gallery-caption h3{ margin-top:2px; font-size:18px; line-height:1.2 }
+.zoom{ position:absolute; top:10px; right:10px; z-index:2; width:34px; height:34px; border-radius:50%; background:rgba(255,253,249,.85) }
+.zoom::before,.zoom::after{ content:""; position:absolute; left:50%; top:50%; width:12px; height:1.5px; background:var(--ink); transform:translate(-50%,-50%) }
+.zoom::after{ transform:translate(-50%,-50%) rotate(90deg) }
+@media (hover:hover){ .gallery-card:hover .ph{ transform:scale(1.045) } }
+@media (min-width:760px){
+  .filters{ margin:0 0 28px; padding:0; flex-wrap:wrap; overflow:visible }
+  .gallery{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+  .gallery-caption{ padding:44px 18px 16px }
+  .gallery-caption h3{ font-size:22px }
+  .ph-label b{ font-size:17px; padding:10px 16px }
+}
+
+/* ───────── Pricing ───────── */
+.pricing{ background:var(--sand) }
+.price-grid{ display:grid; gap:12px }
+.price-card{ display:flex; flex-direction:column; padding:26px 22px; background:var(--paper); border:1px solid var(--line) }
+.price-card .type{ font-size:14px; font-weight:500; color:var(--accent-dark) }
+.price-card h3{ margin:10px 0 12px; font-size:25px; line-height:1.2 }
+.price-card p{ margin-bottom:24px; color:#625a50 }
+.price{ margin-top:auto; font:400 30px/1.1 var(--serif) }
+.price small{ font:400 14px var(--sans); color:var(--muted) }
+.price-note{ margin-top:22px; font-size:14px; color:var(--muted) }
+@media (min-width:640px){ .price-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (min-width:1000px){ .price-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px } .price-card{ min-height:300px; padding:28px 24px } .price-card h3{ font-size:24px } }
+
+/* ───────── FAQ ───────── */
+.faq{ background:var(--paper) }
+.faq-layout{ display:grid; gap:28px }
+.faq-intro h2{ margin:8px 0 14px; font-size:clamp(30px, 7.6vw, 46px); line-height:1.15 }
+.faq-intro p{ color:var(--muted) }
+.faq-item{ border-bottom:1px solid var(--line) }
+.faq-item:first-child{ border-top:1px solid var(--line) }
+.faq-question{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:60px; padding:14px 0; text-align:left; background:none; border:0; font:400 19px/1.3 var(--serif) }
+.faq-icon{ position:relative; flex:none; width:20px; height:20px; color:var(--accent-dark) }
+.faq-icon::before,.faq-icon::after{ content:""; position:absolute; left:50%; top:50%; width:14px; height:1.5px; background:currentColor; transform:translate(-50%,-50%); transition:transform .3s }
+.faq-icon::after{ transform:translate(-50%,-50%) rotate(90deg) }
+.faq-item.open .faq-icon::after{ transform:translate(-50%,-50%) rotate(0) }
+.faq-answer{ display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .32s ease, visibility 0s .32s }
+.faq-item.open .faq-answer{ grid-template-rows:1fr; visibility:visible; transition-delay:0s }
+.faq-answer > div{ min-height:0; overflow:hidden }
+.faq-answer p{ padding:0 36px 20px 0; color:var(--muted) }
+@media (min-width:900px){ .faq-layout{ grid-template-columns:.8fr 1.2fr; gap:9% } .faq-question{ font-size:20px } }
+
+/* ───────── Booking ───────── */
+.booking{ background:var(--sand-2) }
+.booking-grid{ display:grid; gap:28px }
+.booking-copy h2{ margin:8px 0 16px; font-size:clamp(32px, 8vw, 50px); line-height:1.12 }
+.booking-copy p{ color:#5f574d }
+.booking-note{ margin-top:28px; padding-top:18px; border-top:1px solid #d4c9bc; font:italic 20px/1.4 var(--serif); color:var(--accent-dark) }
+.form{ display:grid; grid-template-columns:minmax(0,1fr); gap:16px; padding:22px 20px; background:var(--paper) }
+.field{ display:flex; flex-direction:column; gap:7px; min-width:0 }
+.field label{ font-size:14px; font-weight:500; color:#5d554b }
+.field input,.field select,.field textarea{ width:100%; min-width:0; min-height:50px; padding:12px 14px; border:1px solid var(--field); border-radius:3px; background:#fffdfa; color:var(--ink); font-size:16px; line-height:1.4; outline:none; transition:border-color .2s, box-shadow .2s; -webkit-appearance:none; appearance:none }
+.field select{ padding-right:40px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2380583f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center }
+.field textarea{ min-height:112px; resize:vertical }
+.field input::placeholder,.field textarea::placeholder{ color:#a0968a }
+.field input:focus,.field select:focus,.field textarea:focus{ border-color:var(--accent-dark); box-shadow:0 0 0 3px rgba(168,121,91,.18) }
+.form > .btn{ width:100% }
+.fineprint{ font-size:14px; color:var(--muted) }
+.result{ display:grid; gap:12px; padding:16px; border:1px solid var(--line); background:#faf6f0 }
+.result[hidden]{ display:none }
+.status{ padding:12px 14px; border-radius:3px; font-size:15px; line-height:1.5; background:#edf2e9; color:#3f5a3b }
+.status.warn{ background:#f8eddc; color:#7a5220 }
+.result textarea{ width:100%; min-height:150px; padding:12px 14px; border:1px solid var(--field); border-radius:3px; background:#fffdfa; font-size:15px; line-height:1.5; resize:vertical }
+.result-actions{ display:grid; gap:10px }
+@media (min-width:700px){
+  .form{ grid-template-columns:repeat(2,minmax(0,1fr)); padding:32px; gap:18px }
+  .form .full,.form > .btn,.fineprint,.result{ grid-column:1 / -1 }
+  .result-actions{ grid-template-columns:1fr 1fr }
+}
+@media (min-width:900px){ .booking-grid{ grid-template-columns:.8fr 1.2fr; gap:8%; align-items:start } }
+
+/* ───────── Footer ───────── */
+footer{ padding:44px 0 calc(32px + 76px + env(safe-area-inset-bottom)); background:#413b34; color:#f7f1e8 }
+.footer-row{ display:flex; flex-direction:column; gap:26px }
+.footer-brand{ font:400 28px/1.1 var(--serif) }
+.footer-brand small{ display:block; margin-top:6px; font:400 13px/1 var(--sans); color:#c9bcad; letter-spacing:.03em }
+.footer-meta{ margin-top:10px; font-size:14px; color:#d6ccc0 }
+.footer-links{ display:flex; flex-wrap:wrap; gap:4px 22px; font-size:15px }
+.footer-links a{ display:inline-flex; align-items:center; min-height:44px; border-bottom:1px solid transparent }
+.footer-links a:hover{ border-bottom-color:#8d7e6e }
+.copyright{ display:flex; flex-direction:column; gap:6px; margin-top:28px; padding-top:18px; border-top:1px solid rgba(255,255,255,.14); font-size:13px; color:#bdb0a1 }
+@media (min-width:900px){
+  footer{ padding-bottom:32px }
+  .footer-row{ flex-direction:row; justify-content:space-between; align-items:center }
+  .footer-links a{ min-height:0; padding-bottom:3px; border-bottom-color:#8d7e6e }
+  .copyright{ flex-direction:row; justify-content:space-between }
+}
+
+/* ───────── Mobile booking dock ───────── */
+.dock{ position:fixed; left:0; right:0; bottom:0; z-index:20; padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top,rgba(247,243,237,.97) 62%,rgba(247,243,237,0)); transform:translateY(110%); visibility:hidden; pointer-events:none; transition:transform .3s ease, visibility 0s .3s }
+.dock.show{ transform:none; visibility:visible; transition-delay:0s }
+.dock .btn{ width:100%; pointer-events:auto; box-shadow:0 10px 26px rgba(90,60,35,.25) }
+@media (min-width:900px){ .dock{ display:none } }
+
+/* ───────── Viewer (lightbox) ───────── */
+dialog.viewer{ width:100%; max-width:none; margin:auto 0 0; padding:0; border:0; background:var(--paper); color:var(--ink); border-radius:18px 18px 0 0; overflow:hidden }
+dialog.viewer::backdrop{ background:rgba(40,31,22,.58) }
+dialog.viewer[open]{ animation:sheet .3s cubic-bezier(.2,.7,.2,1) }
+@keyframes sheet{ from{ opacity:0; transform:translateY(28px) } to{ opacity:1; transform:none } }
+.viewer-scroll{ max-height:92dvh; overflow-y:auto; overscroll-behavior:contain }
+.viewer-close{ position:absolute; top:12px; right:12px; z-index:3; width:44px; height:44px; border:0; border-radius:50%; background:rgba(255,253,249,.9) }
+.viewer-close::before,.viewer-close::after{ content:""; position:absolute; left:50%; top:50%; width:18px; height:1.5px; background:var(--ink); transform:translate(-50%,-50%) rotate(45deg) }
+.viewer-close::after{ transform:translate(-50%,-50%) rotate(-45deg) }
+.viewer-visual{ aspect-ratio:4 / 3; display:grid; place-items:center; min-height:220px }
+.viewer-visual .ph-label{ padding-bottom:0 }
+.viewer-body{ padding:22px 20px calc(22px + env(safe-area-inset-bottom)) }
+.viewer-kind{ font-size:14px; font-weight:500; color:var(--accent-dark) }
+.viewer-body h3{ margin:6px 0 12px; font-size:28px; line-height:1.15 }
+.viewer-desc{ color:#5f574d }
+.viewer-rows{ margin:18px 0 22px; border-top:1px solid var(--line) }
+.viewer-rows div{ display:flex; justify-content:space-between; gap:20px; padding:11px 0; border-bottom:1px solid var(--line); font-size:15px }
+.viewer-rows dt{ color:var(--muted) }
+.viewer-rows dd{ text-align:right; font-weight:500 }
+.viewer-body .btn{ width:100% }
+.viewer-nav{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; font-size:14px; color:var(--muted) }
+.viewer-nav button{ min-height:44px; padding:0 4px; border:0; background:none; color:var(--accent-dark); font-weight:500 }
+@media (min-width:760px){
+  dialog.viewer{ margin:auto; width:min(900px, calc(100% - 64px)); border-radius:6px }
+  .viewer-scroll{ display:grid; grid-template-columns:1.05fr 1fr; max-height:min(86dvh, 620px) }
+  .viewer-visual{ aspect-ratio:auto; min-height:100% }
+  .viewer-body{ padding:40px 36px 28px; align-self:center }
+  .viewer-body h3{ font-size:32px }
+}
+
+/* ───────── Reduced motion ───────── */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto }
+  *,*::before,*::after{ animation:none !important; transition-duration:.01ms !important; transition-delay:0s !important }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home">Натали<small>фотограф · Тараклия</small></a>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span class="burger"></span></button>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="#about">Обо мне</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#prices">Тарифы</a>
+      <a href="#faq">Условия</a>
+      <a class="btn" href="#booking">Записаться</a>
+    </nav>
+  </div>
+</header>
+<div class="scrim" aria-hidden="true"></div>
+
+<main id="home">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Фотограф · Тараклия, Молдова</div>
+      <h1>Вы точно понравитесь себе <em>на&nbsp;моих&nbsp;фото.</em></h1>
+      <p class="lead">Сохраняю настоящие эмоции, тёплые встречи и маленькие моменты, к которым хочется возвращаться. Без напряжения и сложных поз.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#booking">Записаться на съёмку</a>
+        <a class="btn btn--ghost" href="#portfolio">Смотреть портфолио</a>
+      </div>
+      <div class="location">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.2A7 7 0 0 1 19 9.8C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>
+        Тараклия, Молдова · Возможен выезд
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo ph" data-tone="1" role="img" aria-label="Место для главной фотографии Натали">
+        <div class="ph-figure"></div>
+        <div class="photo-note">Место для главной фотографии Натали<span>Здесь будет реальный кадр из портфолио</span></div>
+      </div>
+      <div class="hero-sticker">Свет. Чувства. Вы.<small>бережно и с любовью</small></div>
+    </div>
+  </div>
+
+  <section class="directions" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">Направления</div><h2>Истории, которые хочется сохранить</h2></div>
+        <p>Каждая съёмка начинается с общения. Помогу с идеей, подскажу, как чувствовать себя в кадре, и бережно проведу через весь процесс.</p>
+      </div>
+      <div class="direction-grid">
+        <article class="direction"><h3>Индивидуальные</h3><p>Для себя, своего настроения и новой любви к собственным фотографиям.</p></article>
+        <article class="direction"><h3>Love story и семья</h3><p>Нежность, близость и ваши маленькие семейные традиции.</p></article>
+        <article class="direction"><h3>Праздники</h3><p>Живые кадры важных событий, улыбок и встреч с близкими.</p></article>
+        <article class="direction"><h3>Крещение</h3><p>Трогательные моменты семейного дня с вниманием к деталям.</p></article>
+      </div>
+      <div class="approach">
+        <strong>Мой подход — чтобы вам было легко.</strong>
+        <p>Работаю в авторском стиле и цвете, люблю естественный и солнечный свет. Не нужно уметь позировать: я помогу, поддержу и подскажу. Главное — оставаться собой.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seasons">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">Время и место</div><h2>Съёмка в своём настроении</h2></div>
+        <p>Подберём локацию и формат под сезон, погоду и вашу идею. Красивые кадры возможны в любое время года.</p>
+      </div>
+      <div class="season-grid">
+        <article class="season">
+          <div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></div>
+          <h3>На улице</h3><p>Любимые городские места и природа, когда погода располагает к прогулке.</p>
+        </article>
+        <article class="season">
+          <div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.2L12 6.5l2.5-2.3M9.5 19.8l2.5-2.3 2.5 2.3"/></svg></div>
+          <h3>Зима и Новый год</h3><p>Уютные зимние истории, праздничная атмосфера и сезонное настроение.</p>
+        </article>
+        <article class="season">
+          <div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><circle cx="12" cy="13.7" r="3.4"/><path d="M8.2 7.5L9.6 4.5h4.8l1.4 3"/></svg></div>
+          <h3>В студии</h3><p>Особенно актуально зимой: комфортное пространство для творческих идей.</p>
+        </article>
+        <article class="season">
+          <div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2L12 3.5l9 7.7M5.5 9.8V20.5h13V9.8M10 20.5v-5.5h4v5.5"/></svg></div>
+          <h3>У вас дома</h3><p>Домашняя атмосфера и естественные моменты. Доступно в любое время года.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">Портфолио</div><h2>В кадре — жизнь</h2></div>
+        <p>Здесь появятся реальные фотографии Натали. Выберите направление, чтобы посмотреть подборку.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр портфолио">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="filter" type="button" data-filter="individual" aria-pressed="false">Индивидуальные</button>
+        <button class="filter" type="button" data-filter="family" aria-pressed="false">Love story и семья</button>
+        <button class="filter" type="button" data-filter="events" aria-pressed="false">Праздники</button>
+        <button class="filter" type="button" data-filter="baptism" aria-pressed="false">Крещение</button>
+      </div>
+      <div class="gallery" id="gallery">
+        <button class="gallery-card" type="button" aria-haspopup="dialog" aria-label="Открыть: Естественная красота" data-category="individual" data-info="individual" data-format="Индивидуальная" data-kind="Индивидуальные" data-title="Естественная красота" data-tone="1">
+          <span class="ph" data-tone="1"><span class="ph-label"><b>Фото для портфолио</b><small>Индивидуальная съёмка</small></span></span>
+          <span class="zoom" aria-hidden="true"></span>
+          <span class="gallery-caption"><span>Индивидуальные</span><h3>Естественная красота</h3></span>
+        </button>
+        <button class="gallery-card" type="button" aria-haspopup="dialog" aria-label="Открыть: Быть рядом" data-category="family" data-info="love" data-format="Love story" data-kind="Love story" data-title="Быть рядом" data-tone="2">
+          <span class="ph" data-tone="2"><span class="ph-label"><b>Фото для портфолио</b><small>Love story</small></span></span>
+          <span class="zoom" aria-hidden="true"></span>
+          <span class="gallery-caption"><span>Love story</span><h3>Быть рядом</h3></span>
+        </button>
+        <button class="gallery-card" type="button" aria-haspopup="dialog" aria-label="Открыть: День, полный чувств" data-category="events" data-info="events" data-format="Праздник / мероприятие" data-kind="Праздники" data-title="День, полный чувств" data-tone="3">
+          <span class="ph" data-tone="3"><span class="ph-label"><b>Фото для портфолио</b><small>Праздник</small></span></span>
+          <span class="zoom" aria-hidden="true"></span>
+          <span class="gallery-caption"><span>Праздники</span><h3>День, полный чувств</h3></span>
+        </button>
+        <button class="gallery-card" type="button" aria-haspopup="dialog" aria-label="Открыть: Важный семейный день" data-category="baptism" data-info="baptism" data-format="Крещение" data-kind="Крещение" data-title="Важный семейный день" data-tone="4">
+          <span class="ph" data-tone="4"><span class="ph-label"><b>Фото для портфолио</b><small>Крещение</small></span></span>
+          <span class="zoom" aria-hidden="true"></span>
+          <span class="gallery-caption"><span>Крещение</span><h3>Важный семейный день</h3></span>
+        </button>
+        <button class="gallery-card" type="button" aria-haspopup="dialog" aria-label="Открыть: Самые близкие" data-category="family" data-info="love" data-format="Семейная" data-kind="Семья" data-title="Самые близкие" data-tone="2">
+          <span class="ph" data-tone="2"><span class="ph-label"><b>Фото для портфолио</b><small>Семейная съёмка</small></span></span>
+          <span class="zoom" aria-hidden="true"></span>
+          <span class="gallery-caption"><span>Семья</span><h3>Самые близкие</h3></span>
+        </button>
+        <button class="gallery-card" type="button" aria-haspopup="dialog" aria-label="Открыть: Ваш момент" data-category="individual" data-info="individual" data-format="Индивидуальная" data-kind="Портрет" data-title="Ваш момент" data-tone="3">
+          <span class="ph" data-tone="3"><span class="ph-label"><b>Фото для портфолио</b><small>Портрет</small></span></span>
+          <span class="zoom" aria-hidden="true"></span>
+          <span class="gallery-caption"><span>Портрет</span><h3>Ваш момент</h3></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="prices">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">Стоимость</div><h2>Формат под вашу историю</h2></div>
+        <p>Стоимость и детали индивидуальных форматов можно уточнить при записи.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card"><div class="type">Мероприятия</div><h3>Съёмка мероприятия</h3><p>80 фотографий в авторской обработке. 1 час съёмки. Готовность до 2 недель.</p><div class="price">1000 <small>лей / час</small></div></article>
+        <article class="price-card"><div class="type">Для себя</div><h3>Индивидуальная</h3><p>Продолжительность, количество фото и детали согласуем заранее.</p><div class="price">По запросу</div></article>
+        <article class="price-card"><div class="type">Вместе</div><h3>Love story и семья</h3><p>Тёплая история для двоих или всей семьи. Наполнение тарифа уточняется.</p><div class="price">По запросу</div></article>
+        <article class="price-card"><div class="type">Таинство</div><h3>Крещение</h3><p>Репортаж важных моментов и семейные фотографии. Детали по запросу.</p><div class="price">По запросу</div></article>
+      </div>
+      <p class="price-note">* Стоимость выезда в другой населённый пункт рассчитывается дополнительно.</p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap faq-layout">
+      <div class="faq-intro">
+        <div class="eyebrow">Важно знать</div>
+        <h2>Прозрачно и спокойно</h2>
+        <p>Перед съёмкой обсудим детали, чтобы вы понимали, как всё будет проходить и когда ждать фотографии.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-question" type="button" aria-expanded="true" aria-controls="a1" id="q1"><span>В каком стиле вы обрабатываете фото?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer" id="a1" role="region" aria-labelledby="q1"><div><p>Работаю только в своём авторском стиле и цвете. Это часть моего творческого видения.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="a2" id="q2"><span>Как я получу готовые фотографии?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer" id="a2" role="region" aria-labelledby="q2"><div><p>Готовые фотографии отправляю ссылкой на облачное хранилище. Ссылка и файлы доступны в течение 1 месяца.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="a3" id="q3"><span>Можно получить исходники?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer" id="a3" role="region" aria-labelledby="q3"><div><p>Исходные файлы не передаются. Вы получаете готовые фотографии в авторской обработке.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="a4" id="q4"><span>Что, если я не хочу публикации фото?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer" id="a4" role="region" aria-labelledby="q4"><div><p>Если съёмку не нужно публиковать в моём портфолио или социальных сетях, пожалуйста, предупредите об этом заранее.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="a5" id="q5"><span>Что будет, если я опоздаю?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer" id="a5" role="region" aria-labelledby="q5"><div><p>Время опоздания входит в общее время забронированной съёмки.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="a6" id="q6"><span>Вы выезжаете в другие населённые пункты?</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer" id="a6" role="region" aria-labelledby="q6"><div><p>Да, выезд возможен. Дополнительная стоимость зависит от места проведения съёмки.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="wrap booking-grid">
+      <div class="booking-copy">
+        <div class="eyebrow">Запись</div>
+        <h2>Давайте сохраним ваш момент</h2>
+        <p>Расскажите немного о своей идее. Я свяжусь с вами, чтобы обсудить дату, место и детали съёмки.</p>
+        <div class="booking-note">«Вам не нужно быть моделью. Просто будьте собой».</div>
+      </div>
+      <form class="form" id="bookingForm">
+        <div class="field"><label for="name">Ваше имя *</label><input id="name" name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required></div>
+        <div class="field"><label for="kind">Формат съёмки *</label>
+          <select id="kind" name="kind" required>
+            <option value="">Выберите формат</option>
+            <option>Индивидуальная</option><option>Love story</option><option>Семейная</option><option>Праздник / мероприятие</option><option>Крещение</option><option>Другое</option>
+          </select>
+        </div>
+        <div class="field"><label for="date">Желаемая дата / сезон</label><input id="date" name="date" placeholder="Например, январь или 15 июня"></div>
+        <div class="field"><label for="contact">Как удобнее связаться?</label>
+          <select id="contact" name="contact"><option>Instagram Direct</option><option>Телефон</option><option>Мессенджер</option></select>
+        </div>
+        <div class="field full"><label for="details">Комментарий и пожелания</label><textarea id="details" name="details" placeholder="Расскажите о своей идее, количестве участников или желаемой локации"></textarea></div>
+        <button class="btn" type="submit">Подготовить заявку</button>
+        <p class="fineprint">Форма подготовит текст заявки и скопирует его. Отправьте сообщение Натали в Instagram Direct.</p>
+        <div class="result" id="result" hidden>
+          <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+          <label class="sr" for="preview">Текст заявки</label>
+          <textarea id="preview" readonly rows="7"></textarea>
+          <div class="result-actions">
+            <button class="btn btn--ghost" type="button" id="copyAgain">Скопировать текст ещё раз</button>
+            <a class="btn" href="https://ig.me/m/naitly_photo" target="_blank" rel="noopener">Открыть Instagram Direct</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div><div class="footer-brand">Натали<small>фотограф</small></div><div class="footer-meta">Тараклия, Молдова · Возможен выезд</div></div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/naitly_photo/" target="_blank" rel="noopener">Instagram @naitly_photo</a>
+        <a href="https://ig.me/m/naitly_photo" target="_blank" rel="noopener">Написать в Direct ↗</a>
+        <a href="#home">Наверх ↑</a>
+      </div>
+    </div>
+    <div class="copyright"><span>© <span id="year"></span> Натали · Фотограф</span><span>С любовью к настоящим моментам</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="#booking">Записаться на съёмку</a></div>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+  <button class="viewer-close" type="button" id="viewerClose" aria-label="Закрыть"></button>
+  <div class="viewer-scroll">
+    <div class="viewer-visual ph" id="viewerVisual" data-tone="1"><span class="ph-label"><b>Фото для портфолио</b><small id="viewerCaption"></small></span></div>
+    <div class="viewer-body">
+      <div class="viewer-kind" id="viewerKind"></div>
+      <h3 id="viewerTitle"></h3>
+      <p class="viewer-desc" id="viewerDesc"></p>
+      <dl class="viewer-rows" id="viewerRows"></dl>
+      <button class="btn" type="button" id="viewerBook">Записаться на такой формат</button>
+      <div class="viewer-nav">
+        <button type="button" id="viewerPrev">← Назад</button>
+        <span id="viewerCount"></span>
+        <button type="button" id="viewerNext">Дальше →</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s) };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)) };
+  var root = document.documentElement, body = document.body;
+
+  /* ── Menu ── */
+  var menuBtn = $('.menu-toggle'), nav = $('#nav');
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+  menuBtn.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')) });
+  $$('a', nav).forEach(function(a){ a.addEventListener('click', function(){ setMenu(false) }) });
+  document.addEventListener('click', function(e){
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false) });
+  window.matchMedia('(min-width:900px)').addEventListener('change', function(m){ if (m.matches) setMenu(false) });
+
+  /* ── Mobile booking dock ── */
+  var dock = $('#dock'), heroSeen = true, bookingSeen = false;
+  function updateDock(){ dock.classList.toggle('show', !heroSeen && !bookingSeen) }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(en){ heroSeen = en[0].isIntersecting; updateDock() }, { threshold: 0.35 }).observe($('.hero'));
+    new IntersectionObserver(function(en){ bookingSeen = en[0].isIntersecting; updateDock() }, { threshold: 0.08 }).observe($('#booking'));
+  }
+
+  /* ── FAQ ── */
+  $$('.faq-question').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = !item.classList.contains('open');
+      item.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* ── Gallery filters ── */
+  var cards = $$('.gallery-card');
+  $$('.filter').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      $$('.filter').forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)) });
+      cards.forEach(function(c){ c.hidden = btn.dataset.filter !== 'all' && c.dataset.category !== btn.dataset.filter });
+      if (btn.scrollIntoView) btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    });
+  });
+
+  /* ── Viewer (lightbox) ── */
+  var INFO = {
+    individual: { desc: 'Для себя, своего настроения и новой любви к собственным фотографиям. Продолжительность, количество фото и детали согласуем заранее.', rows: [['Стоимость', 'По запросу']] },
+    love:       { desc: 'Нежность, близость и ваши маленькие семейные традиции. Тёплая история для двоих или всей семьи, наполнение тарифа уточняется.', rows: [['Стоимость', 'По запросу']] },
+    events:     { desc: 'Живые кадры важных событий, улыбок и встреч с близкими.', rows: [['Стоимость', '1000 лей / час'], ['Что входит', '80 фото, 1 час съёмки'], ['Готовность', 'до 2 недель']] },
+    baptism:    { desc: 'Трогательные моменты семейного дня с вниманием к деталям. Репортаж важных моментов и семейные фотографии.', rows: [['Стоимость', 'По запросу']] }
+  };
+  var dlg = $('#viewer'), current = null;
+  function visibleCards(){ return cards.filter(function(c){ return !c.hidden }) }
+  function fillViewer(card){
+    current = card;
+    var info = INFO[card.dataset.info];
+    $('#viewerVisual').dataset.tone = card.dataset.tone;
+    $('#viewerCaption').textContent = $('.ph-label small', card).textContent;
+    $('#viewerKind').textContent = card.dataset.kind;
+    $('#viewerTitle').textContent = card.dataset.title;
+    $('#viewerDesc').textContent = info.desc;
+    var rows = $('#viewerRows'); rows.textContent = '';
+    info.rows.forEach(function(r){
+      var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1]; d.appendChild(dt); d.appendChild(dd); rows.appendChild(d);
+    });
+    var list = visibleCards();
+    $('#viewerCount').textContent = (list.indexOf(card) + 1) + ' из ' + list.length;
+    $('#viewerPrev').style.visibility = $('#viewerNext').style.visibility = list.length > 1 ? 'visible' : 'hidden';
+  }
+  function openViewer(card){
+    fillViewer(card);
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); root.classList.add('lock'); }
+  }
+  function step(dir){
+    var list = visibleCards(); if (!current || list.length < 2) return;
+    fillViewer(list[(list.indexOf(current) + dir + list.length) % list.length]);
+    $('.viewer-scroll', dlg).scrollTop = 0;
+  }
+  cards.forEach(function(c){ c.addEventListener('click', function(){ openViewer(c) }) });
+  $('#viewerClose').addEventListener('click', function(){ dlg.close ? dlg.close() : dlg.removeAttribute('open') });
+  $('#viewerPrev').addEventListener('click', function(){ step(-1) });
+  $('#viewerNext').addEventListener('click', function(){ step(1) });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close() });
+  dlg.addEventListener('close', function(){ root.classList.remove('lock'); if (current) current.focus({ preventScroll: true }) });
+  dlg.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  $('#viewerBook').addEventListener('click', function(){
+    if (current) $('#kind').value = current.dataset.format;
+    dlg.close();
+    $('#booking').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* ── Booking form ── */
+  $('#year').textContent = new Date().getFullYear();
+  var form = $('#bookingForm'), result = $('#result'), status = $('#formStatus'), preview = $('#preview'), copyBtn = $('#copyAgain');
+
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function(){ return true }, function(){ return legacyCopy(text) });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); return !!ok;
+    } catch (err) { return false }
+  }
+  function setStatus(ok, text){ status.className = 'status' + (ok ? '' : ' warn'); status.textContent = text }
+  function selectPreview(){ preview.focus({ preventScroll: true }); preview.select(); preview.setSelectionRange(0, preview.value.length) }
+  function copyFlow(again){
+    return copyText(preview.value).then(function(ok){
+      if (ok) {
+        setStatus(true, again ? 'Текст скопирован ещё раз. Вставьте его в Instagram Direct и отправьте Натали.' : 'Текст заявки скопирован. Откройте Instagram Direct, вставьте сообщение и отправьте его Натали.');
+      } else {
+        setStatus(false, 'Браузер не дал скопировать текст автоматически. Он выделен ниже: нажмите «Копировать» в меню выделения или выделите и скопируйте вручную.');
+        selectPreview();
+      }
+      return ok;
+    });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = new FormData(form);
+    preview.value = [
+      'Здравствуйте, Натали! Хочу записаться на съёмку.',
+      'Имя: ' + f.get('name'),
+      'Формат: ' + f.get('kind'),
+      'Дата / сезон: ' + (f.get('date') || 'не указано'),
+      'Связь: ' + f.get('contact'),
+      'Пожелания: ' + (f.get('details') || 'не указаны')
+    ].join('\n');
+    result.hidden = false;
+    copyFlow(false).then(function(){ result.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) });
+  });
+  var copyTimer;
+  copyBtn.addEventListener('click', function(){
+    copyFlow(true).then(function(ok){
+      if (!ok) return;
+      copyBtn.textContent = 'Скопировано ✓';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function(){ copyBtn.textContent = 'Скопировать текст ещё раз' }, 2200);
+    });
+  });
+})();
+</script>
+</body>
+</html>
